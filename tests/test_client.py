@@ -161,10 +161,12 @@ async def test_commands(client, website):
     assert await client.turn(SERIAL, False)
     assert await client.turn_circuit(SERIAL, 72, True)
     assert await client.set_pellet_mode(SERIAL)
+    assert await client.set_parameter_value(SERIAL, 67, 66)
     assert website.commands == [
         (f"/api/inst/control/{DEVICE_ID}", {"cmd-name": "CMD", "cmd-value": 0}),
         ("/api/inst/control/multiple", {"messages": {str(DEVICE_ID): {"PWR 72": 1}}}),
         (f"/api/inst/control/{DEVICE_ID}", {"cmd-name": "SCCMD", "cmd-value": 1}),
+        (f"/api/inst/control/{DEVICE_ID}", {"cmd-name": "PWR 67", "cmd-value": 66}),
     ]
 
 

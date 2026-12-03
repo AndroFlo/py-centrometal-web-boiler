@@ -159,6 +159,14 @@ class WebBoilerClient:
             "set_pellet_mode", self.http_client.set_pellet_mode_by_id, serial
         )
 
+    async def set_parameter_value(self, serial: str, dbindex, value) -> bool:
+        """Write one controller setting (a "temperatures" row of the parameter list)."""
+        return await self._command(
+            "set_parameter_value",
+            lambda id: self.http_client.set_parameter_value_by_id(id, dbindex, value),
+            serial,
+        )
+
     async def _command(self, name: str, send, serial: str) -> bool:
         try:
             device = self.data.get_device_by_serial(serial)

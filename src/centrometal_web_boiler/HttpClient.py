@@ -206,6 +206,13 @@ class HttpClient:
         """Wood/pellet boilers (BioTec Plus): switch to pellets. No command goes back to wood."""
         return await self._control(id, {"cmd-name": "SCCMD", "cmd-value": 1})
 
+    async def set_parameter_value_by_id(self, id, dbindex, value) -> dict:
+        """Write one controller setting (PWR <dbindex>), as the portal's settings page does.
+
+        The value is in the setting's own unit (66 for 66 C, 54.8 for a tenth-resolution row).
+        """
+        return await self._control(id, {"cmd-name": f"PWR {dbindex}", "cmd-value": value})
+
     async def turn_device_circuit(self, id, circuit, on: bool) -> dict:
         """Turn one heating circuit on or off (circuit = its PWR index)."""
         return await self._control_multiple(

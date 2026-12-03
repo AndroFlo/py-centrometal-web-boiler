@@ -244,7 +244,7 @@ class WebBoilerDeviceCollection(dict):
         ):
             self.logger.info("Notification received: %s (%s)", body, self.username)
             return
-        # Destination: /topic/cm.inst.<type>.<serial>
+        # Destination: /exchange/stomp/cm.inst.<type>.<serial>
         serial = destination.rsplit(".", 1)[1]
         await self._update_device_with_real_time_data(self.get_device_by_serial(serial), body)
 

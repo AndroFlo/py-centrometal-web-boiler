@@ -46,7 +46,8 @@ if await client.login("you@example.com", "password") and await client.get_config
 
     await client.start_websocket(on_update)
     await client.refresh()  # ask the boilers to push every value
-    await client.turn(serial, True)  # turn_circuit(serial, circuit, on), set_pellet_mode(serial)
+    await client.turn(serial, True)  # turn_circuit(serial, circuit, on), set_pellet_mode(serial),
+    #   set_parameter_value(serial, dbindex, value)
     ...
     await client.close_websocket()
     await client.http_client.close_session()
